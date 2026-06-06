@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dojo International — Japanese Language & Vocational Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --red: #C0392B;
+    --red-light: #F9E5E4;
+    --red-mid: #E74C3C;
+    --white: #FAFAF7;
+    --ink: #1A1A1A;
+    --ink-mid: #444;
+    --ink-light: #888;
+    --cream: #F5F0E8;
+    --gold: #C9A84C;
+    --gold-light: #FAF3E0;
+    --border: rgba(0,0,0,0.08);
+    --border-med: rgba(0,0,0,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ====== NAV ====== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 64px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px; font-weight: 700; color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo .kanji {
+    font-size: 28px; color: var(--red);
+    line-height: 1;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--ink-mid);
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    background: var(--red); color: #fff;
+    padding: 9px 22px; border-radius: 4px;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #a93226; transform: translateY(-1px); }
+
+  /* ====== HERO ====== */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 5vw 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: var(--cream);
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 55% 100%);
+  }
+  .hero-left {
+    position: relative; z-index: 1;
+    max-width: 560px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red-light); color: var(--red);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '道場'; font-family: 'Noto Serif JP', serif;
+    font-size: 14px; color: var(--red);
+  }
+  h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  h1 em {
+    font-style: normal; color: var(--red);
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--ink-mid);
+    font-weight: 300; line-height: 1.75;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: #fff;
+    padding: 14px 32px; border-radius: 4px;
+    font-size: 15px; font-weight: 700;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #a93226; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid var(--ink); color: var(--ink);
+    padding: 14px 32px; border-radius: 4px;
+    font-size: 15px; font-weight: 700;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 1rem;
+    padding-left: 4vw;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+  .stat-card .num {
+    font-family: 'Space Mono', monospace;
+    font-size: 32px; font-weight: 700; color: var(--red);
+    line-height: 1;
+  }
+  .stat-card .label {
+    font-size: 13px; color: var(--ink-light);
+    margin-top: 4px;
+  }
+
+  /* ====== SECTION BASE ====== */
+  section { padding: 100px 5vw; }
+  .section-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--ink-mid);
+    max-width: 560px; font-weight: 300;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ====== ABOUT ====== */
+  #about {
+    background: var(--cream);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5vw; align-items: start;
+  }
+  .about-features {
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .about-feat {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+  .about-feat-icon {
+    width: 44px; height: 44px; border-radius: 6px;
+    background: var(--red-light); color: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .about-feat-text h4 {
+    font-size: 15px; font-weight: 700; margin-bottom: 3px;
+  }
+  .about-feat-text p {
+    font-size: 14px; color: var(--ink-mid); line-height: 1.6;
+  }
+
+  /* ====== COURSES ====== */
+  #courses {}
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    transition: box-shadow 0.25s, transform 0.2s;
+  }
+  .course-card:hover {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+    transform: translateY(-4px);
+  }
+  .course-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .course-icon {
+    width: 48px; height: 48px;
+    background: var(--red-light); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 1rem;
+  }
+  .course-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px; font-weight: 700; line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .course-card p {
+    font-size: 13px; color: var(--ink-mid); line-height: 1.6;
+  }
+  .course-body {
+    padding: 1rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .course-badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 4px 10px;
+    border-radius: 3px;
+    background: var(--gold-light); color: #7a6010;
+  }
+  .course-link {
+    font-size: 13px; color: var(--red); font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* ====== BATCHES ====== */
+  #batches { background: var(--ink); color: #fff; }
+  #batches h2, #batches .section-tag { color: #fff; }
+  #batches .section-tag { color: var(--gold); }
+  #batches .section-sub { color: rgba(255,255,255,0.6); }
+  .batches-table-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+  }
+  .batches-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 14px;
+  }
+  .batches-table thead tr {
+    background: rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .batches-table th {
+    text-align: left; padding: 14px 20px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .batches-table td {
+    padding: 14px 20px; color: rgba(255,255,255,0.8);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .batches-table tr:last-child td { border-bottom: none; }
+  .batch-open {
+    background: rgba(46, 204, 113, 0.15); color: #2ecc71;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 3px;
+  }
+  .batch-soon {
+    background: rgba(201, 168, 76, 0.15); color: var(--gold);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 3px;
+  }
+
+  /* ====== SUCCESS STORIES ====== */
+  #success { background: var(--cream); }
+  .stories-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .story-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.75rem;
+    position: relative;
+  }
+  .story-card::before {
+    content: '66'; font-size: 80px; font-family: Georgia, serif;
+    color: var(--red-light); position: absolute;
+    top: 10px; right: 20px; line-height: 1;
+  }
+  .story-text {
+    font-size: 15px; line-height: 1.75;
+    color: var(--ink-mid); margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .story-author { display: flex; align-items: center; gap: 12px; }
+  .story-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--red); display: flex; align-items: center;
+    justify-content: center; font-size: 16px; font-weight: 700;
+    color: #fff; flex-shrink: 0;
+  }
+  .story-author-name {
+    font-size: 14px; font-weight: 700;
+  }
+  .story-author-detail {
+    font-size: 12px; color: var(--ink-light);
+  }
+
+  /* ====== PORTALS ====== */
+  #portals {}
+  .portals-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .portal-card {
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  .portal-head {
+    padding: 1.5rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .portal-head h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px; font-weight: 700; margin-bottom: 4px;
+  }
+  .portal-head p { font-size: 13px; color: var(--ink-light); }
+  .portal-icon {
+    font-size: 32px; margin-bottom: 0.75rem;
+  }
+  .portal-features { padding: 1.5rem 1.75rem; }
+  .portal-feature {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--ink-mid);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .portal-feature:last-child { border-bottom: none; }
+  .portal-feature::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--red); flex-shrink: 0;
+  }
+
+  /* ====== VISA CRM ====== */
+  #visa { background: var(--red); color: #fff; padding: 80px 5vw; }
+  #visa h2, #visa .section-tag { color: #fff; }
+  #visa .section-tag { color: rgba(255,255,255,0.7); }
+  #visa .section-sub { color: rgba(255,255,255,0.75); }
+  .pipeline {
+    display: flex; gap: 0; align-items: stretch;
+    overflow-x: auto; padding-bottom: 1rem;
+  }
+  .pipeline-step {
+    flex: 1; min-width: 110px;
+    background: rgba(255,255,255,0.1);
+    padding: 1.25rem 1rem;
+    text-align: center;
+    position: relative;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .pipeline-step:last-child { border-right: none; }
+  .pipeline-step::after {
+    content: '→';
+    position: absolute; right: -10px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px; color: rgba(255,255,255,0.4);
+    z-index: 1;
+  }
+  .pipeline-step:last-child::after { display: none; }
+  .pipeline-step .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: rgba(255,255,255,0.45);
+    margin-bottom: 6px;
+  }
+  .pipeline-step .step-label {
+    font-size: 13px; font-weight: 700; line-height: 1.3;
+  }
+
+  /* ====== PRICING ====== */
+  #pricing { background: var(--cream); }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; align-items: start;
+  }
+  .price-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem;
+    position: relative;
+    transition: box-shadow 0.25s;
+  }
+  .price-card.featured {
+    border-color: var(--red); border-width: 2px;
+    box-shadow: 0 12px 50px rgba(192,57,43,0.15);
+  }
+  .price-badge {
+    position: absolute; top: -13px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--red); color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 16px; border-radius: 3px;
+    white-space: nowrap;
+  }
+  .price-tier {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-light);
+    margin-bottom: 0.5rem;
+  }
+  .price-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px; font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .price-amount {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px; font-weight: 700; color: var(--red);
+    margin-bottom: 0.25rem;
+  }
+  .price-note {
+    font-size: 12px; color: var(--ink-light);
+    margin-bottom: 1.75rem; padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .price-features li {
+    font-size: 14px; color: var(--ink-mid);
+    display: flex; gap: 8px; align-items: center;
+  }
+  .price-features li::before {
+    content: '✓'; color: var(--red); font-weight: 700; flex-shrink: 0;
+  }
+  .price-cta {
+    display: block; text-align: center;
+    background: var(--red); color: #fff;
+    padding: 13px; border-radius: 6px;
+    font-size: 14px; font-weight: 700;
+    text-decoration: none; margin-top: 2rem;
+    transition: background 0.2s;
+  }
+  .price-cta:hover { background: #a93226; }
+  .price-card:not(.featured) .price-cta {
+    background: transparent; color: var(--red);
+    border: 1.5px solid var(--red);
+  }
+  .price-card:not(.featured) .price-cta:hover { background: var(--red-light); }
+
+  /* ====== EVENTS / BLOG ====== */
+  #blog {}
+  .blog-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .blog-card {
+    border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; background: #fff;
+    transition: box-shadow 0.25s;
+  }
+  .blog-card:hover { box-shadow: 0 6px 30px rgba(0,0,0,0.08); }
+  .blog-thumb {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .blog-body { padding: 1.25rem 1.5rem; }
+  .blog-cat {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+  }
+  .blog-card h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px; font-weight: 700; line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .blog-card p { font-size: 13px; color: var(--ink-mid); line-height: 1.65; }
+  .blog-date { font-size: 12px; color: var(--ink-light); margin-top: 12px; }
+
+  /* ====== REGISTRATION ====== */
+  #registration { background: var(--cream); }
+  .reg-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5vw; align-items: start;
+  }
+  .reg-form {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 2.5rem;
+  }
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 1rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+  .form-group label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--ink-mid);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1px solid var(--border-med); border-radius: 6px;
+    padding: 10px 14px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--ink);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit {
+    width: 100%; background: var(--red); color: #fff;
+    border: none; border-radius: 6px; padding: 14px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .form-submit:hover { background: #a93226; }
+  .reg-info { padding-top: 1rem; }
+  .reg-info h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px; margin-bottom: 1rem;
+  }
+  .reg-step {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .reg-step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--red); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .reg-step-text h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .reg-step-text p { font-size: 13px; color: var(--ink-mid); }
+
+  /* ====== CONTACT ====== */
+  #contact { background: var(--ink); color: #fff; }
+  #contact h2 { color: #fff; }
+  #contact .section-tag { color: var(--gold); }
+  #contact .section-sub { color: rgba(255,255,255,0.6); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.75rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-item-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-item h4 {
+    font-size: 13px; font-weight: 700; color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .contact-item p { font-size: 14px; color: rgba(255,255,255,0.7); }
+  .contact-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 2rem;
+  }
+  .contact-form .form-group label { color: rgba(255,255,255,0.6); }
+  .contact-form .form-group input,
+  .contact-form .form-group select,
+  .contact-form .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.12);
+    color: #fff;
+  }
+  .contact-form .form-group input::placeholder,
+  .contact-form .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .contact-form .form-group input:focus,
+  .contact-form .form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  }
+
+  /* ====== FOOTER ====== */
+  footer {
+    background: #111; color: rgba(255,255,255,0.5);
+    padding: 3rem 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px; font-weight: 700; color: #fff;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+
+  /* ====== SCROLL ANIM ====== */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-bg { clip-path: none; opacity: 0.3; }
+    .hero-right { padding-left: 0; margin-top: 2rem; }
+    .about-grid, .reg-grid, .contact-grid { grid-template-columns: 1fr; }
+    .portals-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="kanji">道場</span>
+    Dojo International
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#batches">Batches</a></li>
+    <li><a href="#portals">Portals</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#blog">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#registration">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left reveal">
+    <div class="hero-tag">Kathmandu's #1 Japan Gateway</div>
+    <h1>Your Journey to<br><em>Japan</em> Starts<br>Here.</h1>
+    <p class="hero-sub">Japanese language training, vocational skills, and full visa support — from N5 to departure in one place.</p>
+    <div class="hero-btns">
+      <a href="#registration" class="btn-primary">Enroll Now</a>
+      <a href="#courses" class="btn-outline">Explore Courses</a>
+    </div>
+  </div>
+  <div class="hero-right reveal">
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="num">5,000+</div>
+        <div class="label">Students trained</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">98%</div>
+        <div class="label">Visa success rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">7</div>
+        <div class="label">Programs offered</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">50+</div>
+        <div class="label">Expert instructors</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-tag">Who We Are</div>
+    <h2>Nepal's Premier<br>Japan Education Consultancy</h2>
+    <p class="section-sub">Based in Koteshwor, Kathmandu. We combine classroom excellence with an end-to-end student journey — from language learning to Japan placement.</p>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p style="font-size:17px; line-height:1.85; color:var(--ink-mid); font-weight:300; margin-bottom:2rem;">
+        Dojo International was built for one purpose: to open the doors of Japan to Nepali students and workers with the skills, language ability, and documentation to thrive. Our integrated system covers Japanese language (N5–N3), hospitality, culinary arts, barista, and housekeeping — all aligned with Japanese employer expectations.
+      </p>
+      <p style="font-size:17px; line-height:1.85; color:var(--ink-mid); font-weight:300;">
+        Our in-house CRM and visa support team track every student from inquiry to departure, ensuring nothing falls through the cracks.
+      </p>
+    </div>
+    <div class="about-features reveal">
+      <div class="about-feat">
+        <div class="about-feat-icon">🎯</div>
+        <div class="about-feat-text">
+          <h4>JLPT-Aligned Curriculum</h4>
+          <p>N5 to N3 structured courses designed around official JLPT exam patterns with mock tests and progress tracking.</p>
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon">🏢</div>
+        <div class="about-feat-text">
+          <h4>Industry-Linked Training</h4>
+          <p>Hospitality, culinary, and housekeeping programs developed in partnership with Japanese placement companies.</p>
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon">✈️</div>
+        <div class="about-feat-text">
+          <h4>End-to-End Visa Support</h4>
+          <p>Passport, COE, embassy scheduling, and visa status tracking — all managed in our dedicated visa module.</p>
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon">📱</div>
+        <div class="about-feat-text">
+          <h4>Digital Learning Platform</h4>
+          <p>Full LMS with live classes, recorded sessions, assignments, exams, and certificates — online and offline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="reveal">
+    <div class="section-tag">Programs</div>
+    <h2>Courses Offered</h2>
+    <p class="section-sub">Seven pathways — language and vocational — designed to maximize your Japan placement opportunities.</p>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card reveal">
+      <div class="course-header">
+        <div class="course-icon">🇯🇵</div>
+        <h3>Japanese Language N5</h3>
+        <p>Foundation level. Hiragana, Katakana, basic Kanji, everyday conversation.</p>
+      </div>
+      <div class="course-body">
+        <span class="course-badge">Beginner</span>
+        <a href="#registration" class="course-link">Enroll →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-header">
+        <div class="course-icon">📖</div>
+        <h3>Japanese Language N4</h3>
+        <p>Intermediate level. Grammar patterns, reading, JLPT N4 exam preparation.</p>
+      </div>
+      <div class="course-body">
+        <span class="course-badge">Intermediate</span>
+        <a href="#registration" class="course-link">Enroll →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-header">
+        <div class="course-icon">🎓</div>
+        <h3>Japanese Language N3</h3>
+        <p>Advanced level. Complex grammar, business conversation, JLPT N3 preparation.</p>
+      </div>
+      <div class="course-body">
+        <span class="course-badge">Advanced</span>
+        <a href="#registration" class="course-link">Enroll →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-header">
+        <div class="course-icon">🏨</div>
+        <h3>Hospitality Training</h3>
+        <p>Hotel and resort service, Japanese omotenashi culture, guest relations.</p>
+      </div>
+      <div class="course-body">
+        <span class="course-badge">Vocational</span>
+        <a href="#registration" class="course-link">Enroll →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-header">
+        <div class="course-icon">👨‍🍳</div>
+        <h3>Culinary Training</h3>
+        <p>Japanese cuisine fundamentals, kitchen safety, food hygiene, and plating.</p>
+      </div>
+      <div class="course-body">
+        <span class="course-badge">Vocational</span>
+        <a href="#registration" class="course-link">Enroll →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-header">
+        <div class="course-icon">☕</div>
+        <h3>Barista Training</h3>
+        <p>Coffee fundamentals, Japanese café culture, espresso techniques, latte art.</p>
+      </div>
+      <div class="course-body">
+        <span class="course-badge">Vocational</span>
+        <a href="#registration" class="course-link">Enroll →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-header">
+        <div class="course-icon">🧹</div>
+        <h3>Housekeeping Training</h3>
+        <p>Professional cleaning standards, Japanese hospitality norms, linens and facility management.</p>
+      </div>
+      <div class="course-body">
+        <span class="course-badge">Vocational</span>
+        <a href="#registration" class="course-link">Enroll →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BATCHES -->
+<section id="batches">
+  <div class="reveal">
+    <div class="section-tag">Schedule</div>
+    <h2 style="color:#fff;">Upcoming Batches</h2>
+    <p class="section-sub">Reserve your seat early — batches fill fast. Limited to 25 students per class.</p>
+  </div>
+  <div class="batches-table-wrap reveal">
+    <table class="batches-table">
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Start Date</th>
+          <th>Duration</th>
+          <th>Schedule</th>
+          <th>Seats</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Japanese N5</td>
+          <td>15 June 2026</td>
+          <td>3 months</td>
+          <td>Mon / Wed / Fri — 7:00 AM</td>
+          <td>8 remaining</td>
+          <td><span class="batch-open">Open</span></td>
+        </tr>
+        <tr>
+          <td>Japanese N4</td>
+          <td>1 July 2026</td>
+          <td>4 months</td>
+          <td>Tue / Thu / Sat — 9:00 AM</td>
+          <td>12 remaining</td>
+          <td><span class="batch-open">Open</span></td>
+        </tr>
+        <tr>
+          <td>Japanese N3</td>
+          <td>15 July 2026</td>
+          <td>5 months</td>
+          <td>Mon–Fri — 6:00 PM</td>
+          <td>3 remaining</td>
+          <td><span class="batch-open">Open</span></td>
+        </tr>
+        <tr>
+          <td>Hospitality Training</td>
+          <td>1 August 2026</td>
+          <td>6 weeks</td>
+          <td>Mon–Sat — 10:00 AM</td>
+          <td>15 remaining</td>
+          <td><span class="batch-soon">Coming Soon</span></td>
+        </tr>
+        <tr>
+          <td>Culinary Training</td>
+          <td>1 August 2026</td>
+          <td>6 weeks</td>
+          <td>Mon–Sat — 2:00 PM</td>
+          <td>10 remaining</td>
+          <td><span class="batch-soon">Coming Soon</span></td>
+        </tr>
+        <tr>
+          <td>Barista Training</td>
+          <td>15 August 2026</td>
+          <td>4 weeks</td>
+          <td>Sat–Sun — 9:00 AM</td>
+          <td>20 remaining</td>
+          <td><span class="batch-soon">Coming Soon</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section id="success">
+  <div class="reveal">
+    <div class="section-tag">Testimonials</div>
+    <h2>Success Stories</h2>
+    <p class="section-sub">Hundreds of students have made it to Japan. Here's what a few of them say.</p>
+  </div>
+  <div class="stories-grid">
+    <div class="story-card reveal">
+      <p class="story-text">"Dojo's N4 course gave me the confidence to pass JLPT and land a hotel job in Osaka. The teachers were patient, the mock tests were incredibly realistic."</p>
+      <div class="story-author">
+        <div class="story-avatar">SR</div>
+        <div>
+          <div class="story-author-name">Sunita Rai</div>
+          <div class="story-author-detail">Hotel Staff, Osaka — N4 Batch 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-card reveal">
+      <p class="story-text">"The visa support team handled everything — COE, embassy appointment, everything. I barely had to worry. Arrived in Tokyo in March and already promoted to section lead."</p>
+      <div class="story-author">
+        <div class="story-avatar">BT</div>
+        <div>
+          <div class="story-author-name">Bikash Tamang</div>
+          <div class="story-author-detail">Food & Beverage, Tokyo — Culinary 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-card reveal">
+      <p class="story-text">"I enrolled in Barista Training with zero experience. Four weeks later I had skills, a certificate, and a job offer in Nagoya. Dojo truly changed my life."</p>
+      <div class="story-author">
+        <div class="story-avatar">PG</div>
+        <div>
+          <div class="story-author-name">Priya Gurung</div>
+          <div class="story-author-detail">Barista, Nagoya — Barista Batch 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTALS -->
+<section id="portals">
+  <div class="reveal">
+    <div class="section-tag">Platform</div>
+    <h2>Three Portals.<br>One Ecosystem.</h2>
+    <p class="section-sub">Students, teachers, and administrators each get a dedicated dashboard designed for their role.</p>
+  </div>
+  <div class="portals-grid">
+    <div class="portal-card reveal">
+      <div class="portal-head">
+        <div class="portal-icon">🎓</div>
+        <h3>Student Portal</h3>
+        <p>Everything a student needs in one place</p>
+      </div>
+      <div class="portal-features">
+        <div class="portal-feature">Attendance tracker & monthly reports</div>
+        <div class="portal-feature">Live classes & recorded sessions</div>
+        <div class="portal-feature">Study materials — PDFs, videos, notes</div>
+        <div class="portal-feature">Online mock tests & JLPT practice</div>
+        <div class="portal-feature">Progress reports & performance graph</div>
+        <div class="portal-feature">Certificate download</div>
+        <div class="portal-feature">Fee status & payment history</div>
+      </div>
+    </div>
+    <div class="portal-card reveal">
+      <div class="portal-head">
+        <div class="portal-icon">👩‍🏫</div>
+        <h3>Teacher Portal</h3>
+        <p>Manage classes, students, and content</p>
+      </div>
+      <div class="portal-features">
+        <div class="portal-feature">Create and schedule classes</div>
+        <div class="portal-feature">Mark and track attendance</div>
+        <div class="portal-feature">Upload materials and assignments</div>
+        <div class="portal-feature">Conduct and grade exams</div>
+        <div class="portal-feature">Send announcements</div>
+        <div class="portal-feature">Zoom & Google Meet integration</div>
+        <div class="portal-feature">Class recording management</div>
+      </div>
+    </div>
+    <div class="portal-card reveal">
+      <div class="portal-head">
+        <div class="portal-icon">🏢</div>
+        <h3>Admin Portal</h3>
+        <p>Full institutional control and reporting</p>
+      </div>
+      <div class="portal-features">
+        <div class="portal-feature">Student add / edit / suspend / graduate</div>
+        <div class="portal-feature">Teacher management & course assignment</div>
+        <div class="portal-feature">Course & batch creation</div>
+        <div class="portal-feature">Attendance management</div>
+        <div class="portal-feature">Exam creation & result generation</div>
+        <div class="portal-feature">Auto certificate generation</div>
+        <div class="portal-feature">Revenue & admission reports</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISA CRM -->
+<section id="visa">
+  <div class="reveal">
+    <div class="section-tag">CRM + Visa</div>
+    <h2>Complete Japan Student Pipeline</h2>
+    <p class="section-sub">Every student's journey tracked from first inquiry to Japan departure — in a single system.</p>
+  </div>
+  <div class="pipeline reveal">
+    <div class="pipeline-step">
+      <div class="step-num">01</div>
+      <div class="step-label">Lead / Inquiry</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">02</div>
+      <div class="step-label">Counseling</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">03</div>
+      <div class="step-label">Admission</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">04</div>
+      <div class="step-label">Payment</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">05</div>
+      <div class="step-label">Training</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">06</div>
+      <div class="step-label">Interview</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">07</div>
+      <div class="step-label">Visa + COE</div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">08</div>
+      <div class="step-label">Departure ✈️</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="reveal">
+    <div class="section-tag">System Cost</div>
+    <h2>LMS Development Packages</h2>
+    <p class="section-sub">Three tiers to match where Dojo International is headed — we recommend Professional.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-tier">Tier 01</div>
+      <h3>Basic LMS</h3>
+      <div class="price-amount">NPR 5–8L</div>
+      <div class="price-note">One-time development. Suitable for single-branch launch.</div>
+      <ul class="price-features">
+        <li>Student & teacher portals</li>
+        <li>Attendance tracking</li>
+        <li>Basic exam module</li>
+        <li>Up to 100 students</li>
+        <li>Basic reports</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get Quote</a>
+    </div>
+    <div class="price-card featured reveal">
+      <div class="price-badge">Recommended</div>
+      <div class="price-tier">Tier 02</div>
+      <h3>Professional LMS</h3>
+      <div class="price-amount">NPR 10–15L</div>
+      <div class="price-note">Full ERP + LMS. Built for Dojo's 5,000+ student target.</div>
+      <ul class="price-features">
+        <li>All 3 portals (Student, Teacher, Admin)</li>
+        <li>Japan Visa CRM module</li>
+        <li>Online classroom (500 students)</li>
+        <li>Fee & accounting module</li>
+        <li>Certificate auto-generation</li>
+        <li>Multi-branch support</li>
+        <li>Mobile app (Flutter)</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get Quote</a>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-tier">Tier 03</div>
+      <h3>Enterprise LMS</h3>
+      <div class="price-amount">NPR 20–40L</div>
+      <div class="price-note">Full-scale institution. 1,000+ concurrent students.</div>
+      <ul class="price-features">
+        <li>Everything in Professional</li>
+        <li>1,000+ student capacity</li>
+        <li>Custom AI features</li>
+        <li>AWS cloud infrastructure</li>
+        <li>SLA support & dedicated team</li>
+        <li>Custom integrations</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG/EVENTS -->
+<section id="blog">
+  <div class="reveal">
+    <div class="section-tag">Latest</div>
+    <h2>Events & Blog</h2>
+    <p class="section-sub">Stay updated on JLPT dates, Japan recruitment drives, and Dojo news.</p>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card reveal">
+      <div class="blog-thumb" style="background: #FEF3E8;">📅</div>
+      <div class="blog-body">
+        <div class="blog-cat">Event</div>
+        <h4>JLPT N4/N5 Registration Drive — July 2026</h4>
+        <p>Group registration assistance for the July JLPT exam session. Free guidance for enrolled students.</p>
+        <div class="blog-date">June 10, 2026</div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-thumb" style="background: #EAF5FF;">🏢</div>
+      <div class="blog-body">
+        <div class="blog-cat">Recruitment</div>
+        <h4>Japan Employer Interview Camp — August 2026</h4>
+        <p>Mock interview preparation with Japanese HR coaches visiting from Osaka and Tokyo.</p>
+        <div class="blog-date">May 28, 2026</div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-thumb" style="background: #F0F9F0;">☕</div>
+      <div class="blog-body">
+        <div class="blog-cat">News</div>
+        <h4>New Barista & Culinary Batch Opening in August</h4>
+        <p>Expanded vocational programs now accepting early applications. Seats limited to 20 per batch.</p>
+        <div class="blog-date">May 15, 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="registration">
+  <div class="reveal">
+    <div class="section-tag">Admission</div>
+    <h2>Apply Online</h2>
+    <p class="section-sub">Fill out the form below and our counseling team will contact you within 24 hours.</p>
+  </div>
+  <div class="reg-grid">
+    <div class="reg-form reveal">
+      <h3 style="font-family:'Noto Serif JP',serif; font-size:20px; margin-bottom:1.5rem;">Online Admission Form</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Ramesh">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="ramesh@gmail.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+977 98XXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>Course Interested In</label>
+        <select>
+          <option value="">Select a course</option>
+          <option>Japanese Language N5</option>
+          <option>Japanese Language N4</option>
+          <option>Japanese Language N3</option>
+          <option>Hospitality Training</option>
+          <option>Culinary Training</option>
+          <option>Barista Training</option>
+          <option>Housekeeping Training</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Batch Timing</label>
+        <select>
+          <option value="">Select timing</option>
+          <option>Morning (6:00–9:00 AM)</option>
+          <option>Afternoon (12:00–3:00 PM)</option>
+          <option>Evening (5:00–8:00 PM)</option>
+          <option>Weekend Only</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Additional Message (optional)</label>
+        <textarea placeholder="Any questions or specific requirements..."></textarea>
+      </div>
+      <button class="form-submit">Submit Application →</button>
+    </div>
+    <div class="reg-info reveal">
+      <h3>How Enrollment Works</h3>
+      <div class="reg-step">
+        <div class="reg-step-num">1</div>
+        <div class="reg-step-text">
+          <h4>Submit Your Application</h4>
+          <p>Fill out the form. Our counselor will call you within 24 hours to confirm details.</p>
+        </div>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">2</div>
+        <div class="reg-step-text">
+          <h4>Counseling Session</h4>
+          <p>Free 30-minute session to understand your goals, choose the right course, and plan your Japan timeline.</p>
+        </div>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">3</div>
+        <div class="reg-step-text">
+          <h4>Document Submission</h4>
+          <p>Upload your passport copy, citizenship, and academic certificates through our secure portal.</p>
+        </div>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">4</div>
+        <div class="reg-step-text">
+          <h4>Fee Payment</h4>
+          <p>Pay online or visit the office. We accept bank transfer, eSewa, Khalti, and cash.</p>
+        </div>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">5</div>
+        <div class="reg-step-text">
+          <h4>Start Learning</h4>
+          <p>Receive your Student ID, portal access, and class schedule. Your Japan journey begins.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2>Contact Us</h2>
+    <p class="section-sub">Visit our office in Koteshwor or reach us by phone, email, or the form below.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <h4>Office Address</h4>
+          <p>Koteshwor, Kathmandu<br>Bagmati Province, Nepal</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <h4>Phone / Viber / WhatsApp</h4>
+          <p>+977 01-XXXXXXX<br>+977 98XXXXXXXX</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div>
+          <h4>Email</h4>
+          <p>info@dojointernational.com<br>admission@dojointernational.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🕐</div>
+        <div>
+          <h4>Office Hours</h4>
+          <p>Sunday – Friday: 8:00 AM – 6:00 PM<br>Saturday: 10:00 AM – 4:00 PM</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div>
+          <h4>Website</h4>
+          <p>www.dojointernational.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label>Email or Phone</label>
+        <input type="text" placeholder="contact@example.com">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option>Admission Inquiry</option>
+          <option>Course Information</option>
+          <option>Visa Support</option>
+          <option>Partnership</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="How can we help you?" style="min-height:120px;"></textarea>
+      </div>
+      <button class="form-submit" style="background:var(--gold); color:#1a1a1a;">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">道場 Dojo International</div>
+    <div style="margin-top:6px;">Koteshwor, Kathmandu, Nepal · Est. 2019</div>
+  </div>
+  <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+    <a href="#courses">Courses</a>
+    <a href="#portals">Student Portal</a>
+    <a href="#registration">Admissions</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div>© 2026 Dojo International Pvt. Ltd.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // Form submit handler
+  document.querySelectorAll('.form-submit').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const original = this.textContent;
+      this.textContent = '✓ Sent!';
+      this.style.background = '#27ae60';
+      setTimeout(() => {
+        this.textContent = original;
+        this.style.background = '';
+      }, 3000);
+    });
+  });
+</script>
+</body>
+</html>
